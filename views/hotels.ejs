@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/stylesheets/hotels.css" rel="stylesheet">
+  </head>
+  <body>
+    <div class="container">
+      <h2 class="py-3">Choose a hotel</h2>
+      <div class="list-group">
+        <% hotels.forEach(function(hotel) { %>
+          <div class="d-flex gap-1 py-1 hotel-row">
+            <span class="flex-grow-1 px-2 py-1 bg-info"><%=hotel.name%><span class="right"><%=hotel.location%></span></span>
+            <a href="/rooms/<%=hotel.id%>" class="btn btn-secondary">Rent a room</a>
+            <a href="/hotels/<%=hotel.id%>" class="btn btn-secondary">Details</a>
+            <button class="btn btn-secondary" onclick="deleteHotel('http://localhost:8080/hotels/', '<%=hotel.id%>')">Delete</button>
+          </div>
+        <% }); %>
+        <button class="btn btn-secondary ms-auto mt-1" onclick="addHotel('http://localhost:8080/hotels/')">Add hotel</button>
+      </div>
+    </div>
+    <script src="/javascripts/deleteHotel.js"></script>
+    <script src="/javascripts/addHotel.js"></script>
+</body>
+</html>
