@@ -1,0 +1,25 @@
+a,
+button {
+  max-width: 150px !important;
+  color: blueviolet;
+}
+.right {
+  float: right;
+}
+
+/* name box: at least 200px, grows into the leftover space, same width in every row */
+.hotel-row > span {
+  flex: 1 0 200px;
+}
+
+/* equal-width buttons that can shrink on small screens */
+.hotel-row .btn {
+  flex: 0 1 150px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#addHotelButton {
+  float: right;
+}
