@@ -52,27 +52,7 @@ npm start
 
 Open <http://localhost:8080/hotels> (use the `PORT` you set).
 
-## Pages and endpoints
-
-| Method | URL | Body (JSON) | Description |
-|---|---|---|---|
-| GET | `/hotels` | | Hotel list page |
-| POST | `/hotels` | `{ "Name": "...", "Location": "..." }` | Add a hotel |
-| DELETE | `/hotels` | `{ "id": 1 }` | Delete a hotel |
-| GET | `/rooms` | | All rooms |
-| GET | `/rooms/:hotelId` | | Rooms for one hotel |
-| POST | `/rooms` | `{ "Capacity": 2, "PricePerDay": 99.5, "HotelId": 1 }` | Add a room |
-| DELETE | `/rooms` | `{ "id": 1 }` | Delete a room |
-
-Requests with a JSON body need the header `Content-Type: application/json`.
-
 ## Data model
-
-```
-Hotel 1 ──── * Room                     each room belongs to one hotel (rooms.HotelId)
-User  * ──── * Hotel   through Rate         a user rates a hotel (value 1–5)
-User  * ──── * Room    through Reservation  a user books a room (startDate, endDate)
-```
 
 | Table | Columns |
 |---|---|
@@ -81,18 +61,3 @@ User  * ──── * Room    through Reservation  a user books a room (startDa
 | `users` | `id`, `firstName`, `lastName` |
 | `rates` | `value`, `UserId`, `HotelId` |
 | `reservations` | `startDate`, `endDate`, `UserId`, `RoomId` |
-
-## Project structure
-
-```
-bin/www              starts the server
-app.js               Express setup and route registration
-models/              Sequelize models and relationships (index.js connects to the database)
-services/            database logic: HotelService, RoomService (raw SQL)
-routes/              Express routes: read the request, call a service, send the response
-views/               EJS templates
-public/javascripts/  browser scripts (add and delete hotels)
-public/stylesheets/  CSS
-```
-
-A request flows **route → service → database**, and the route then renders a view with the result.
